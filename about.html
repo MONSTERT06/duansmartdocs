@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Về chúng tôi | SMART-DOCS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .hero-about {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+      }
+
+      .hero-about h1 {
+        font-family: "Clash Display", sans-serif;
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+      }
+
+      .mission-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .mission-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .mission-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 25px;
+      }
+
+      .icon-blue {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+      }
+
+      .icon-green {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+      }
+
+      .icon-yellow {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: white;
+      }
+
+      .value-card {
+        text-align: center;
+        padding: 40px 30px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        height: 100%;
+        transition: all 0.3s ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .value-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .team-member {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .team-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 5px solid #f9fafb;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .team-member:hover .team-avatar {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .team-social {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+      }
+
+      .team-social a {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #f9fafb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--dark-color);
+        transition: all 0.3s ease;
+      }
+
+      .team-social a:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      .stats-section {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 80px 0;
+        margin: 80px 0;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 3.5rem;
+        font-weight: 700;
+        font-family: "Space Mono", monospace;
+        margin-bottom: 10px;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 40px 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 100%;
+        background: #e5e7eb;
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 50px;
+      }
+
+      .timeline-content {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        width: 45%;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        margin-left: auto;
+      }
+
+      .timeline-year {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 80px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      }
+
+      @media (max-width: 767px) {
+        .hero-about h1 {
+          font-size: 2.5rem;
+        }
+
+        .timeline::before {
+          left: 30px;
+        }
+
+        .timeline-content {
+          width: calc(100% - 80px);
+          margin-left: 80px !important;
+        }
+
+        .timeline-year {
+          left: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <span class="logo-smart">SMART</span
+          ><span class="logo-docs">DOCS</span>
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="digital-docs.html">Tài liệu số</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="physical-books.html"
+                >Sách cũ (O2O)</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="exchange.html">Trao đổi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-3" href="about.html">Về chúng tôi</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item ms-2">
+              <a
+                class="btn btn-outline-primary rounded-pill px-4"
+                href="login.html"
+                >Đăng nhập</a
+              >
+            </li>
+            <li class="nav-item ms-2">
+              <a class="btn btn-primary rounded-pill px-4" href="upload.html">
+                <i class="fa-solid fa-plus me-2"></i>Đăng bán
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-about">
+      <div class="container">
+        <h1>Về Smart-Docs</h1>
+        <p class="lead">
+          Nền tảng trao đổi tài liệu học tập hàng đầu dành cho sinh viên Việt
+          Nam
+        </p>
+      </div>
+    </div>
+
+    <!-- Mission Section -->
+    <section class="py-5 my-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-6 mb-3">Sứ mệnh của chúng tôi</h2>
+          <p class="text-muted lead">
+            Kết nối sinh viên, chia sẻ tri thức, xây dựng tương lai bền vững
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="mission-card text-center">
+              <div class="mission-icon icon-blue">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Mục tiêu</h4>
+              <p class="text-muted">
+                Tạo ra một nền tảng minh bạch, an toàn để sinh viên có thể dễ
+                dàng tìm kiếm, mua bán và trao đổi tài liệu học tập một cách
+                hiệu quả nhất.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mission-card text-center">
+              <div class="mission-icon icon-green">
+                <i class="fa-solid fa-leaf"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Bền vững</h4>
+              <p class="text-muted">
+                Giảm thiểu lãng phí tài nguyên bằng cách tái sử dụng sách giáo
+                trình cũ, góp phần bảo vệ môi trường và tiết kiệm chi phí cho
+                sinh viên.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mission-card text-center">
+              <div class="mission-icon icon-yellow">
+                <i class="fa-solid fa-handshake"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Cộng đồng</h4>
+              <p class="text-muted">
+                Xây dựng cộng đồng sinh viên gắn kết, nơi mọi người có thể hỗ
+                trợ lẫn nhau trong hành trình học tập thông qua việc chia sẻ tri
+                thức.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <div class="stat-number">12,500+</div>
+              <p class="mb-0 opacity-75">Tài liệu</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <div class="stat-number">8,300+</div>
+              <p class="mb-0 opacity-75">Người dùng</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <div class="stat-number">3,600+</div>
+              <p class="mb-0 opacity-75">Giao dịch</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <div class="stat-number">95%</div>
+              <p class="mb-0 opacity-75">Hài lòng</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-5 my-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-6 mb-3">Giá trị cốt lõi</h2>
+          <p class="text-muted lead">
+            Những giá trị định hướng mọi hoạt động của chúng tôi
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card">
+              <div class="value-icon text-primary">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Uy tín</h5>
+              <p class="text-muted">
+                Đảm bảo mọi giao dịch đều minh bạch, an toàn với hệ thống đánh
+                giá uy tín
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card">
+              <div class="value-icon text-success">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Cộng đồng</h5>
+              <p class="text-muted">
+                Xây dựng cộng đồng học thuật gắn kết, hỗ trợ lẫn nhau
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card">
+              <div class="value-icon text-warning">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Sáng tạo</h5>
+              <p class="text-muted">
+                Không ngừng cải tiến, ứng dụng công nghệ AI vào trải nghiệm
+                người dùng
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card">
+              <div class="value-icon text-info">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Tận tâm</h5>
+              <p class="text-muted">
+                Luôn đặt lợi ích của sinh viên lên hàng đầu trong mọi quyết định
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-5 my-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-6 mb-3">Hành trình phát triển</h2>
+          <p class="text-muted lead">Từ ý tưởng đến hiện thực</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-content">
+              <h5 class="fw-bold mb-3">Khởi đầu dự án</h5>
+              <p class="text-muted mb-0">
+                Ý tưởng Smart-Docs ra đời từ nhu cầu thực tế của sinh viên trong
+                việc tìm kiếm và trao đổi tài liệu học tập.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">Q1/25</div>
+            <div class="timeline-content">
+              <h5 class="fw-bold mb-3">Ra mắt Beta</h5>
+              <p class="text-muted mb-0">
+                Phiên bản Beta được ra mắt với 100 người dùng đầu tiên. Nhận
+                được phản hồi tích cực và góp ý quý báu.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">Q2/25</div>
+            <div class="timeline-content">
+              <h5 class="fw-bold mb-3">Tích hợp AI</h5>
+              <p class="text-muted mb-0">
+                Triển khai tính năng gợi ý thông minh dựa trên AI, giúp người
+                dùng tìm kiếm tài liệu chính xác hơn.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2026</div>
+            <div class="timeline-content">
+              <h5 class="fw-bold mb-3">Mở rộng toàn quốc</h5>
+              <p class="text-muted mb-0">
+                Hiện tại với 8,300+ người dùng, 12,500+ tài liệu. Mục tiêu phục
+                vụ 50,000 sinh viên trong năm 2026.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-5 my-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-6 mb-3">Đội ngũ của chúng tôi</h2>
+          <p class="text-muted lead">Những người đứng sau Smart-Docs</p>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 col-sm-6">
+            <div class="team-member">
+              <img
+                src="https://i.pravatar.cc/150?img=12"
+                alt="CEO"
+                class="team-avatar"
+              />
+              <h5 class="fw-bold mb-1">Nguyễn Văn An</h5>
+              <p class="text-muted mb-2">CEO & Co-founder</p>
+              <div class="team-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="team-member">
+              <img
+                src="https://i.pravatar.cc/150?img=20"
+                alt="CTO"
+                class="team-avatar"
+              />
+              <h5 class="fw-bold mb-1">Trần Thị Bình</h5>
+              <p class="text-muted mb-2">CTO & Co-founder</p>
+              <div class="team-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="team-member">
+              <img
+                src="https://i.pravatar.cc/150?img=33"
+                alt="CMO"
+                class="team-avatar"
+              />
+              <h5 class="fw-bold mb-1">Lê Minh Châu</h5>
+              <p class="text-muted mb-2">Head of Marketing</p>
+              <div class="team-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="team-member">
+              <img
+                src="https://i.pravatar.cc/150?img=41"
+                alt="Designer"
+                class="team-avatar"
+              />
+              <h5 class="fw-bold mb-1">Phạm Văn Đức</h5>
+              <p class="text-muted mb-2">Lead Designer</p>
+              <div class="team-social">
+                <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+                <a href="#"><i class="fa-brands fa-behance"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+      <div class="container">
+        <div class="cta-card text-center text-white">
+          <h2 class="display-5 fw-bold mb-3">Tham gia cùng chúng tôi</h2>
+          <p class="lead mb-4">
+            Trở thành một phần của cộng đồng 8,000+ sinh viên đang tin dùng
+            Smart-Docs
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a
+              href="register.html"
+              class="btn btn-light btn-lg rounded-pill px-5"
+            >
+              <i class="fa-solid fa-user-plus me-2"></i>Đăng ký ngay
+            </a>
+            <a
+              href="index.html"
+              class="btn btn-outline-light btn-lg rounded-pill px-5"
+            >
+              <i class="fa-solid fa-home me-2"></i>Khám phá
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark text-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h4 class="fw-bold mb-3">
+              <span class="logo-smart">SMART</span
+              ><span class="logo-docs">DOCS</span>
+            </h4>
+            <p class="text-muted mb-4">
+              Nền tảng trao đổi tài liệu học tập hàng đầu dành cho sinh viên
+              Việt Nam.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Sản phẩm</h6>
+            <ul class="footer-links">
+              <li><a href="digital-docs.html">Tài liệu số</a></li>
+              <li><a href="physical-books.html">Sách cũ</a></li>
+              <li><a href="exchange.html">Trao đổi</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Công ty</h6>
+            <ul class="footer-links">
+              <li><a href="about.html">Về chúng tôi</a></li>
+              <li><a href="#">Tuyển dụng</a></li>
+              <li><a href="#">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h6 class="fw-bold mb-3">Liên hệ</h6>
+            <p class="text-muted small">Email: support@smart-docs.com</p>
+            <p class="text-muted small">Hotline: 1900-xxxx</p>
+            <p class="text-muted small">Địa chỉ: ĐHQG TP.HCM, Việt Nam</p>
+          </div>
+        </div>
+        <hr class="my-4 border-secondary" />
+        <div class="text-center">
+          <p class="mb-0 text-muted small">
+            © 2026 SMART-DOCS. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán | SMART-DOCS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .checkout-container {
+        background: #f8f9fa;
+        padding: 60px 0;
+        min-height: 100vh;
+      }
+
+      .checkout-step {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        position: relative;
+      }
+
+      .checkout-step::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e5e7eb;
+        z-index: 0;
+      }
+
+      .step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: white;
+        border: 2px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+      }
+
+      .step.completed .step-circle {
+        background: var(--success-color);
+        border-color: var(--success-color);
+        color: white;
+      }
+
+      .step.active .step-circle {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+      }
+
+      .checkout-form {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .section-title {
+        font-family: "Clash Display", sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
+      }
+
+      .payment-method {
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .payment-method:hover {
+        border-color: var(--primary-color);
+        background: rgba(37, 99, 235, 0.02);
+      }
+
+      .payment-method input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .payment-method input[type="radio"]:checked + label {
+        color: var(--primary-color);
+      }
+
+      .payment-method.selected {
+        border-color: var(--primary-color);
+        background: rgba(37, 99, 235, 0.05);
+      }
+
+      .payment-icon {
+        width: 60px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: #f9fafb;
+        margin-right: 15px;
+      }
+
+      .order-summary {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 100px;
+      }
+
+      .summary-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .summary-item:last-child {
+        border-bottom: none;
+      }
+
+      .summary-thumbnail {
+        width: 60px;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 15px;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .summary-row:last-child {
+        border-bottom: none;
+      }
+
+      .summary-total {
+        font-size: 1.8rem;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        color: var(--danger-color);
+      }
+
+      .trust-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+        background: #f0fdf4;
+        border-radius: 12px;
+        margin-top: 20px;
+      }
+
+      .trust-badge i {
+        color: var(--success-color);
+        font-size: 1.5rem;
+      }
+
+      .card-logos {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 15px;
+      }
+
+      .card-logos img {
+        height: 25px;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <span class="logo-smart">SMART</span
+          ><span class="logo-docs">DOCS</span>
+        </a>
+        <div class="ms-auto">
+          <a href="cart.html" class="btn btn-outline-secondary rounded-pill">
+            <i class="fa-solid fa-arrow-left me-2"></i>Quay lại giỏ hàng
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Checkout Container -->
+    <div class="checkout-container">
+      <div class="container">
+        <!-- Progress Steps -->
+        <div class="checkout-step">
+          <div class="step completed">
+            <div class="step-circle">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="small fw-600">Giỏ hàng</span>
+          </div>
+          <div class="step active">
+            <div class="step-circle">2</div>
+            <span class="small fw-600">Thanh toán</span>
+          </div>
+          <div class="step">
+            <div class="step-circle">3</div>
+            <span class="small fw-600">Hoàn thành</span>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Checkout Form -->
+          <div class="col-lg-7">
+            <!-- Contact Information -->
+            <div class="checkout-form mb-4">
+              <h5 class="section-title">
+                <i class="fa-solid fa-user me-2 text-primary"></i>
+                Thông tin liên hệ
+              </h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Họ và tên *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Nguyễn Văn An"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Email *</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    placeholder="email@example.com"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Số điện thoại *</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    placeholder="0901234567"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Trường đại học</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="ĐHQG TP.HCM"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="checkout-form">
+              <h5 class="section-title">
+                <i class="fa-solid fa-credit-card me-2 text-primary"></i>
+                Phương thức thanh toán
+              </h5>
+
+              <div
+                class="payment-method"
+                onclick="selectPayment(this, 'vnpay')"
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  id="vnpay"
+                  value="vnpay"
+                  checked
+                />
+                <label
+                  for="vnpay"
+                  class="d-flex align-items-center w-100 cursor-pointer mb-0"
+                >
+                  <div class="payment-icon">
+                    <img
+                      src="https://vnpay.vn/s1/statics.vnpay.vn/2023/6/0oxhzjmxbksr1686814746087.png"
+                      alt="VNPay"
+                      height="30"
+                    />
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">VNPay</h6>
+                    <p class="text-muted small mb-0">Thanh toán qua VNPay QR</p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="payment-method" onclick="selectPayment(this, 'momo')">
+                <input type="radio" name="payment" id="momo" value="momo" />
+                <label
+                  for="momo"
+                  class="d-flex align-items-center w-100 cursor-pointer mb-0"
+                >
+                  <div class="payment-icon">
+                    <img
+                      src="https://developers.momo.vn/v3/assets/images/icon-52bd5808cecdb1970e1aeec3c31a3ee1.png"
+                      alt="MoMo"
+                      height="30"
+                    />
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">MoMo</h6>
+                    <p class="text-muted small mb-0">Ví điện tử MoMo</p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="payment-method" onclick="selectPayment(this, 'card')">
+                <input type="radio" name="payment" id="card" value="card" />
+                <label
+                  for="card"
+                  class="d-flex align-items-center w-100 cursor-pointer mb-0"
+                >
+                  <div class="payment-icon">
+                    <i class="fa-solid fa-credit-card fs-4 text-primary"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Thẻ tín dụng / Ghi nợ</h6>
+                    <p class="text-muted small mb-0">Visa, Mastercard, JCB</p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="payment-method" onclick="selectPayment(this, 'bank')">
+                <input type="radio" name="payment" id="bank" value="bank" />
+                <label
+                  for="bank"
+                  class="d-flex align-items-center w-100 cursor-pointer mb-0"
+                >
+                  <div class="payment-icon">
+                    <i
+                      class="fa-solid fa-building-columns fs-4 text-success"
+                    ></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Chuyển khoản ngân hàng</h6>
+                    <p class="text-muted small mb-0">
+                      Chuyển khoản qua Internet Banking
+                    </p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="card-logos">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg"
+                  alt="Visa"
+                />
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                  alt="Mastercard"
+                />
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg"
+                  alt="Amex"
+                />
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/4/40/JCB_logo.svg"
+                  alt="JCB"
+                />
+              </div>
+
+              <!-- Card Details (shown when card is selected) -->
+              <div id="cardDetails" style="display: none; margin-top: 25px">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label fw-bold">Số thẻ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="1234 5678 9012 3456"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Ngày hết hạn</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="MM/YY"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">CVV</label>
+                    <input type="text" class="form-control" placeholder="123" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="mt-4">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="terms"
+                  required
+                />
+                <label class="form-check-label" for="terms">
+                  Tôi đồng ý với
+                  <a href="#" class="text-primary">Điều khoản dịch vụ</a> và
+                  <a href="#" class="text-primary">Chính sách bảo mật</a>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="col-lg-5">
+            <div class="order-summary">
+              <h5 class="fw-bold mb-4">Đơn hàng của bạn</h5>
+
+              <!-- Order Items -->
+              <div class="mb-4">
+                <div class="summary-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=100&q=80"
+                    alt="Item"
+                    class="summary-thumbnail"
+                  />
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Bộ đề thi Giải tích 1</h6>
+                    <p class="text-muted small mb-1">PDF • Tài liệu số</p>
+                    <span class="fw-bold">25.000đ</span>
+                  </div>
+                </div>
+                <div class="summary-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=100&q=80"
+                    alt="Item"
+                    class="summary-thumbnail"
+                  />
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Lập trình C++ Full</h6>
+                    <p class="text-muted small mb-1">DOCX • Tài liệu số</p>
+                    <span class="fw-bold">35.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Voucher -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">Mã giảm giá</label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Nhập mã..."
+                  />
+                  <button class="btn btn-outline-primary" type="button">
+                    Áp dụng
+                  </button>
+                </div>
+              </div>
+
+              <!-- Summary -->
+              <div class="mb-4">
+                <div class="summary-row">
+                  <span class="text-muted">Tạm tính:</span>
+                  <span class="fw-bold">60.000đ</span>
+                </div>
+                <div class="summary-row">
+                  <span class="text-muted">Giảm giá:</span>
+                  <span class="text-success fw-bold">- 0đ</span>
+                </div>
+                <div class="summary-row">
+                  <span class="fw-bold fs-5">Tổng cộng:</span>
+                  <span class="summary-total">60.000đ</span>
+                </div>
+              </div>
+
+              <!-- Trust Badge -->
+              <div class="trust-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <h6 class="fw-bold mb-0 small">Thanh toán an toàn</h6>
+                  <p class="text-muted small mb-0">Bảo mật SSL 256-bit</p>
+                </div>
+              </div>
+
+              <!-- Checkout Button -->
+              <button
+                class="btn btn-primary w-100 py-3 rounded-pill fw-bold mt-4"
+                onclick="processPayment()"
+              >
+                <i class="fa-solid fa-lock me-2"></i>Thanh toán ngay
+              </button>
+
+              <p class="text-center text-muted small mt-3 mb-0">
+                Bạn sẽ nhận được email xác nhận và link tải tài liệu sau khi
+                thanh toán thành công
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-4 bg-dark text-white">
+      <div class="container text-center">
+        <p class="mb-0 text-muted small">
+          © 2026 SMART-DOCS. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function selectPayment(element, method) {
+        // Remove selected class from all
+        document.querySelectorAll(".payment-method").forEach((pm) => {
+          pm.classList.remove("selected");
+        });
+
+        // Add selected class
+        element.classList.add("selected");
+
+        // Check the radio button
+        element.querySelector('input[type="radio"]').checked = true;
+
+        // Show/hide card details
+        if (method === "card") {
+          document.getElementById("cardDetails").style.display = "block";
+        } else {
+          document.getElementById("cardDetails").style.display = "none";
+        }
+      }
+
+      function processPayment() {
+        // Validate terms
+        if (!document.getElementById("terms").checked) {
+          alert("Vui lòng đồng ý với điều khoản dịch vụ!");
+          return;
+        }
+
+        // Get selected payment method
+        const paymentMethod = document.querySelector(
+          'input[name="payment"]:checked',
+        ).value;
+
+        // Show loading
+        const btn = event.target;
+        btn.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin me-2"></i>Đang xử lý...';
+        btn.disabled = true;
+
+        // Simulate payment processing
+        setTimeout(() => {
+          alert(
+            `Thanh toán thành công qua ${paymentMethod.toUpperCase()}!\n\nĐơn hàng #${Math.floor(Math.random() * 10000)}\nTổng tiền: 60.000đ\n\nEmail xác nhận và link tải đã được gửi đến hộp thư của bạn.`,
+          );
+          window.location.href = "user-dashboard.html";
+        }, 2000);
+      }
+
+      // Initialize first payment method as selected
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector(".payment-method").classList.add("selected");
+      });
+    </script>
+  </body>
+</html>

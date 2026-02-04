@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng tải tài liệu | SMART-DOCS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .upload-container {
+        padding: 60px 0;
+        background: #f8f9fa;
+        min-height: 100vh;
+      }
+
+      .upload-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .upload-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .upload-header h2 {
+        font-family: "Clash Display", sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .step-indicator::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e5e7eb;
+        z-index: 0;
+      }
+
+      .step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e5e7eb;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+      }
+
+      .step.active .step-circle {
+        background: var(--primary-color);
+        color: white;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+      }
+
+      .step.completed .step-circle {
+        background: #10b981;
+        color: white;
+      }
+
+      .step-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #6b7280;
+      }
+
+      .step.active .step-label {
+        color: var(--primary-color);
+      }
+
+      .file-upload-area {
+        border: 3px dashed #d1d5db;
+        border-radius: 16px;
+        padding: 50px 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #f9fafb;
+      }
+
+      .file-upload-area:hover,
+      .file-upload-area.dragover {
+        border-color: var(--primary-color);
+        background: rgba(37, 99, 235, 0.05);
+      }
+
+      .file-upload-area i {
+        font-size: 4rem;
+        color: #d1d5db;
+        margin-bottom: 20px;
+      }
+
+      .file-upload-area:hover i {
+        color: var(--primary-color);
+      }
+
+      .file-preview {
+        display: none;
+        margin-top: 30px;
+        padding: 25px;
+        background: #f8f9fa;
+        border-radius: 12px;
+      }
+
+      .file-preview.show {
+        display: block;
+      }
+
+      .file-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .file-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--primary-color);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+      }
+
+      .form-section {
+        margin-bottom: 30px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .form-section:last-child {
+        border-bottom: none;
+      }
+
+      .form-section-title {
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: var(--dark-color);
+      }
+
+      .price-input-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .price-suggestions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+      }
+
+      .price-suggestions button {
+        padding: 8px 16px;
+        border: 2px solid #e5e7eb;
+        background: white;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .price-suggestions button:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+      }
+
+      .image-upload-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .image-upload-box {
+        aspect-ratio: 1;
+        border: 2px dashed #d1d5db;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .image-upload-box:hover {
+        border-color: var(--primary-color);
+      }
+
+      .image-upload-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .image-remove {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 25px;
+        height: 25px;
+        background: var(--danger-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .image-upload-box:hover .image-remove {
+        opacity: 1;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 40px;
+      }
+
+      @media (max-width: 767px) {
+        .upload-card {
+          padding: 30px 20px;
+        }
+
+        .image-upload-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <span class="logo-smart">SMART</span
+          ><span class="logo-docs">DOCS</span>
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="digital-docs.html">Tài liệu số</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="physical-books.html"
+                >Sách cũ (O2O)</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="exchange.html">Trao đổi</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="cart.html">
+                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                <span class="cart-badge">0</span>
+              </a>
+            </li>
+            <li class="nav-item ms-2">
+              <a
+                class="btn btn-outline-primary rounded-pill px-4"
+                href="login.html"
+                >Đăng nhập</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Upload Container -->
+    <div class="upload-container">
+      <div class="container">
+        <div class="upload-card">
+          <div class="upload-header">
+            <h2>Đăng tải tài liệu mới</h2>
+            <p class="text-muted">
+              Chia sẻ kiến thức của bạn với cộng đồng sinh viên
+            </p>
+          </div>
+
+          <!-- Step Indicator -->
+          <div class="step-indicator">
+            <div class="step active">
+              <div class="step-circle">1</div>
+              <div class="step-label">Upload File</div>
+            </div>
+            <div class="step">
+              <div class="step-circle">2</div>
+              <div class="step-label">Thông tin</div>
+            </div>
+            <div class="step">
+              <div class="step-circle">3</div>
+              <div class="step-label">Giá & Hình ảnh</div>
+            </div>
+            <div class="step">
+              <div class="step-circle">4</div>
+              <div class="step-label">Xác nhận</div>
+            </div>
+          </div>
+
+          <form id="uploadForm">
+            <!-- Step 1: File Upload -->
+            <div class="form-step active" id="step1">
+              <div class="form-section">
+                <h5 class="form-section-title">
+                  <i class="fa-solid fa-upload me-2 text-primary"></i>
+                  Chọn loại tài liệu
+                </h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div
+                      class="form-check form-check-card p-4 border rounded-3"
+                    >
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="docType"
+                        id="digital"
+                        value="digital"
+                        checked
+                      />
+                      <label class="form-check-label w-100" for="digital">
+                        <i
+                          class="fa-solid fa-file-pdf text-danger fs-2 d-block mb-3"
+                        ></i>
+                        <strong class="d-block mb-2">Tài liệu số</strong>
+                        <small class="text-muted"
+                          >PDF, DOCX, PPT - Tải lên và bán ngay</small
+                        >
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div
+                      class="form-check form-check-card p-4 border rounded-3"
+                    >
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="docType"
+                        id="physical"
+                        value="physical"
+                      />
+                      <label class="form-check-label w-100" for="physical">
+                        <i
+                          class="fa-solid fa-book text-success fs-2 d-block mb-3"
+                        ></i>
+                        <strong class="d-block mb-2">Sách giấy (O2O)</strong>
+                        <small class="text-muted"
+                          >Sách cũ, giáo trình - Giao dịch trực tiếp</small
+                        >
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section" id="digitalUploadArea">
+                <h5 class="form-section-title">
+                  <i class="fa-solid fa-cloud-arrow-up me-2 text-primary"></i>
+                  Tải file lên
+                </h5>
+                <div class="file-upload-area" id="dropZone">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <h5 class="fw-bold mb-2">Kéo thả file vào đây</h5>
+                  <p class="text-muted mb-3">hoặc</p>
+                  <button
+                    type="button"
+                    class="btn btn-primary rounded-pill px-4"
+                    onclick="document.getElementById('fileInput').click()"
+                  >
+                    <i class="fa-solid fa-folder-open me-2"></i>Chọn file từ máy
+                  </button>
+                  <p class="small text-muted mt-3 mb-0">
+                    Hỗ trợ: PDF, DOCX, PPT (Max: 50MB)
+                  </p>
+                  <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,.doc,.docx,.ppt,.pptx"
+                    hidden
+                  />
+                </div>
+
+                <div class="file-preview" id="filePreview">
+                  <div class="file-info">
+                    <div class="file-icon">
+                      <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <h6 class="mb-1 fw-bold" id="fileName">document.pdf</h6>
+                      <p class="text-muted small mb-0" id="fileSize">2.5 MB</p>
+                      <div class="progress mt-2" style="height: 6px">
+                        <div
+                          class="progress-bar"
+                          role="progressbar"
+                          style="width: 100%"
+                        ></div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      onclick="removeFile()"
+                    >
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Basic Info -->
+            <div class="form-step" id="step2" style="display: none">
+              <div class="form-section">
+                <h5 class="form-section-title">
+                  <i class="fa-solid fa-info-circle me-2 text-primary"></i>
+                  Thông tin cơ bản
+                </h5>
+                <div class="mb-3">
+                  <label class="form-label fw-bold">Tiêu đề tài liệu *</label>
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    placeholder="VD: Bộ đề thi Giải tích 1 - ĐHQG 2025"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-bold">Mô tả chi tiết</label>
+                  <textarea
+                    class="form-control"
+                    rows="5"
+                    placeholder="Mô tả nội dung, chất lượng, độ hữu ích của tài liệu..."
+                  ></textarea>
+                  <small class="text-muted"
+                    >Mô tả càng chi tiết, khả năng bán được càng cao</small
+                  >
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Danh mục *</label>
+                    <select class="form-select" required>
+                      <option value="">Chọn danh mục</option>
+                      <option>Công nghệ thông tin</option>
+                      <option>Kinh tế</option>
+                      <option>Toán - Lý</option>
+                      <option>Ngoại ngữ</option>
+                      <option>Y - Dược</option>
+                      <option>Khác</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Môn học</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="VD: Giải tích 1, Cấu trúc dữ liệu..."
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-bold">Tags (Thẻ từ khóa)</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="VD: đề thi, giải tích, ĐHQG, 2025"
+                  />
+                  <small class="text-muted">Ngăn cách bằng dấu phẩy</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Price & Images -->
+            <div class="form-step" id="step3" style="display: none">
+              <div class="form-section">
+                <h5 class="form-section-title">
+                  <i class="fa-solid fa-dollar-sign me-2 text-primary"></i>
+                  Định giá
+                </h5>
+
+                <div class="mb-4">
+                  <label class="form-label fw-bold">Loại giao dịch *</label>
+                  <div class="d-flex gap-3">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="transaction"
+                        id="sell"
+                        value="sell"
+                        checked
+                      />
+                      <label class="form-check-label" for="sell"> Bán </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="transaction"
+                        id="exchange"
+                        value="exchange"
+                      />
+                      <label class="form-check-label" for="exchange">
+                        Trao đổi
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="transaction"
+                        id="both"
+                        value="both"
+                      />
+                      <label class="form-check-label" for="both">
+                        Cả hai
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="priceSection">
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">Giá bán *</label>
+                    <div class="price-input-group">
+                      <input
+                        type="number"
+                        class="form-control form-control-lg"
+                        placeholder="0"
+                        id="priceInput"
+                        required
+                      />
+                      <span class="fs-5 fw-bold">VNĐ</span>
+                    </div>
+                    <div class="price-suggestions">
+                      <button type="button" onclick="setPrice(20000)">
+                        20.000đ
+                      </button>
+                      <button type="button" onclick="setPrice(30000)">
+                        30.000đ
+                      </button>
+                      <button type="button" onclick="setPrice(50000)">
+                        50.000đ
+                      </button>
+                      <button type="button" onclick="setPrice(100000)">
+                        100.000đ
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="alert alert-info">
+                    <i class="fa-solid fa-lightbulb me-2"></i>
+                    <strong>Gợi ý AI:</strong> Dựa trên các tài liệu tương tự,
+                    mức giá phù hợp là <strong>25.000 - 35.000đ</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="form-section"
+                id="physicalImagesSection"
+                style="display: none"
+              >
+                <h5 class="form-section-title">
+                  <i class="fa-solid fa-images me-2 text-primary"></i>
+                  Hình ảnh sản phẩm (Dành cho sách giấy)
+                </h5>
+                <p class="text-muted mb-3">
+                  Thêm ít nhất 3 hình ảnh thực tế của sách
+                </p>
+                <div class="image-upload-grid">
+                  <div
+                    class="image-upload-box"
+                    onclick="document.getElementById('imageInput1').click()"
+                  >
+                    <i class="fa-solid fa-plus text-muted"></i>
+                    <input
+                      type="file"
+                      id="imageInput1"
+                      accept="image/*"
+                      hidden
+                    />
+                  </div>
+                  <div
+                    class="image-upload-box"
+                    onclick="document.getElementById('imageInput2').click()"
+                  >
+                    <i class="fa-solid fa-plus text-muted"></i>
+                    <input
+                      type="file"
+                      id="imageInput2"
+                      accept="image/*"
+                      hidden
+                    />
+                  </div>
+                  <div
+                    class="image-upload-box"
+                    onclick="document.getElementById('imageInput3').click()"
+                  >
+                    <i class="fa-solid fa-plus text-muted"></i>
+                    <input
+                      type="file"
+                      id="imageInput3"
+                      accept="image/*"
+                      hidden
+                    />
+                  </div>
+                  <div
+                    class="image-upload-box"
+                    onclick="document.getElementById('imageInput4').click()"
+                  >
+                    <i class="fa-solid fa-plus text-muted"></i>
+                    <input
+                      type="file"
+                      id="imageInput4"
+                      accept="image/*"
+                      hidden
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="action-buttons">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-lg rounded-pill px-5"
+                id="prevBtn"
+                onclick="changeStep(-1)"
+                style="display: none"
+              >
+                <i class="fa-solid fa-arrow-left me-2"></i>Quay lại
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary btn-lg rounded-pill px-5 flex-grow-1"
+                id="nextBtn"
+                onclick="changeStep(1)"
+              >
+                Tiếp theo <i class="fa-solid fa-arrow-right ms-2"></i>
+              </button>
+              <button
+                type="submit"
+                class="btn btn-success btn-lg rounded-pill px-5 flex-grow-1"
+                id="submitBtn"
+                style="display: none"
+              >
+                <i class="fa-solid fa-check me-2"></i>Đăng tải
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let currentStep = 1;
+      const totalSteps = 4;
+
+      // File upload handling
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("fileInput");
+      const filePreview = document.getElementById("filePreview");
+
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("dragover");
+      });
+
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        handleFile(e.dataTransfer.files[0]);
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        handleFile(e.target.files[0]);
+      });
+
+      function handleFile(file) {
+        if (file) {
+          document.getElementById("fileName").textContent = file.name;
+          document.getElementById("fileSize").textContent =
+            (file.size / 1024 / 1024).toFixed(2) + " MB";
+          filePreview.classList.add("show");
+          dropZone.style.display = "none";
+        }
+      }
+
+      function removeFile() {
+        filePreview.classList.remove("show");
+        dropZone.style.display = "block";
+        fileInput.value = "";
+      }
+
+      // Step navigation
+      function changeStep(direction) {
+        const steps = document.querySelectorAll(".form-step");
+        const stepCircles = document.querySelectorAll(".step");
+
+        // Hide current step
+        steps[currentStep - 1].style.display = "none";
+        stepCircles[currentStep - 1].classList.remove("active");
+        if (direction === 1) {
+          stepCircles[currentStep - 1].classList.add("completed");
+        }
+
+        // Calculate new step
+        currentStep += direction;
+
+        // Show new step
+        steps[currentStep - 1].style.display = "block";
+        stepCircles[currentStep - 1].classList.add("active");
+
+        // Update buttons
+        document.getElementById("prevBtn").style.display =
+          currentStep === 1 ? "none" : "block";
+        document.getElementById("nextBtn").style.display =
+          currentStep === totalSteps ? "none" : "flex";
+        document.getElementById("submitBtn").style.display =
+          currentStep === totalSteps ? "flex" : "none";
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Set price
+      function setPrice(amount) {
+        document.getElementById("priceInput").value = amount;
+      }
+
+      // Form submission
+      document.getElementById("uploadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert(
+          "Tài liệu đã được đăng tải thành công!\n\nTính năng này đang được phát triển.",
+        );
+        window.location.href = "index.html";
+      });
+
+      // Toggle between digital and physical
+      document.querySelectorAll('input[name="docType"]').forEach((radio) => {
+        radio.addEventListener("change", function () {
+          const isPhysical = this.value === "physical";
+          document.getElementById("digitalUploadArea").style.display =
+            isPhysical ? "none" : "block";
+          document.getElementById("physicalImagesSection").style.display =
+            isPhysical ? "block" : "none";
+        });
+      });
+
+      // Image preview
+      for (let i = 1; i <= 4; i++) {
+        document
+          .getElementById(`imageInput${i}`)
+          .addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = function (e) {
+                const box = document.getElementById(
+                  `imageInput${i}`,
+                ).parentElement;
+                box.innerHTML = `
+                            <img src="${e.target.result}" alt="Preview">
+                            <div class="image-remove" onclick="removeImage(${i})">
+                                <i class="fa-solid fa-times"></i>
+                            </div>
+                        `;
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+      }
+
+      function removeImage(index) {
+        const box = document.getElementById(`imageInput${index}`).parentElement;
+        box.innerHTML = `
+                <i class="fa-solid fa-plus text-muted"></i>
+                <input type="file" id="imageInput${index}" accept="image/*" hidden>
+            `;
+        box.onclick = () =>
+          document.getElementById(`imageInput${index}`).click();
+      }
+    </script>
+  </body>
+</html>

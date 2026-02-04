@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMART-DOCS | Sàn Trao Đổi Tài Liệu Sinh Viên</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <span class="logo-smart">SMART</span
+          ><span class="logo-docs">DOCS</span>
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active px-3" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="digital-docs.html">Tài liệu số</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="physical-books.html"
+                >Sách cũ (O2O)</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="exchange.html">Trao đổi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="about.html">Về chúng tôi</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item position-relative">
+              <a class="nav-link px-3" href="cart.html">
+                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                <span class="cart-badge">3</span>
+              </a>
+            </li>
+            <li class="nav-item ms-2">
+              <a
+                class="btn btn-outline-primary rounded-pill px-4"
+                href="login.html"
+                >Đăng nhập</a
+              >
+            </li>
+            <li class="nav-item ms-2">
+              <a class="btn btn-primary rounded-pill px-4" href="upload.html">
+                <i class="fa-solid fa-plus me-2"></i>Đăng bán
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="hero-pattern"></div>
+      <div class="container position-relative" style="z-index: 2">
+        <div class="row align-items-center min-vh-75">
+          <div class="col-lg-7 text-white">
+            <div class="hero-badge mb-3">
+              <i class="fa-solid fa-sparkles me-2"></i>Sinh Viên-Powered
+              Platform
+            </div>
+            <h1 class="display-3 fw-bold mb-4 hero-title">
+              Tri thức <span class="text-accent">sẻ chia</span>,<br />
+              Tương lai <span class="text-accent">bền vững</span>
+            </h1>
+            <p class="lead mb-4 hero-subtitle">
+              Nền tảng mua bán & trao đổi tài liệu học tập<br />
+              dành riêng cho cộng đồng sinh viên Việt Nam.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="search-bar-hero shadow-lg">
+              <div class="input-group">
+                <span class="input-group-text border-0 bg-white">
+                  <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-control border-0"
+                  placeholder="Tìm giáo trình, đề thi, ghi chú, sách cũ..."
+                />
+                <button class="btn btn-warning fw-bold px-4" type="button">
+                  Tìm kiếm <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mt-5 hero-stats">
+              <div class="col-4">
+                <h3 class="fw-bold mb-0 counter" data-target="12500">0</h3>
+                <p class="small mb-0 opacity-75">Tài liệu</p>
+              </div>
+              <div class="col-4">
+                <h3 class="fw-bold mb-0 counter" data-target="  8300">0</h3>
+                <p class="small mb-0 opacity-75">Người dùng</p>
+              </div>
+              <div class="col-4">
+                <h3 class="fw-bold mb-0 counter" data-target="95">0</h3>
+                <p class="small mb-0 opacity-75">% Hài lòng</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="hero-illustration">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                alt="Students"
+                class="img-fluid rounded-4 shadow-2xl"
+              />
+              <div class="floating-card card-1">
+                <i class="fa-solid fa-file-pdf text-danger"></i>
+                <span>Giải tích 1</span>
+              </div>
+              <div class="floating-card card-2">
+                <i class="fa-solid fa-book text-success"></i>
+                <span>Kinh tế vĩ mô</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features-section py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <div class="feature-icon bg-primary-subtle">
+                <i class="fa-solid fa-file-pdf text-primary"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Tài liệu số</h5>
+              <p class="text-muted mb-0">
+                PDF, DOCX - Thanh toán và tải về ngay lập tức
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <div class="feature-icon bg-success-subtle">
+                <i class="fa-solid fa-book text-success"></i>
+              </div>
+              <h5 clas s="fw-bold mb-2">Sách giáo trình</h5>
+              <p class="text-muted mb-0">
+                Giao dịch trực tiếp O2O, tiết kiệm và bền vững
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <div class="feature-icon bg-warning-subtle">
+                <i class="fa-solid fa-repeat text-warning"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Trao đổi (Barter)</h5>
+              <p class="text-muted mb-0">
+                Đổi tài liệu với nhau, không cần dùng tiền
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Recommendation Section -->
+    <section class="container my-5">
+      <div class="section-header mb-5 text-center">
+        <div class="badge bg-primary-subtle text-primary mb-3">
+          <i class="fa-solid fa-wand-magic-sparkles me-2"></i>AI Recommendations
+        </div>
+        <h2 class="fw-bold display-6 mb-3">Tài liệu được gợi ý cho bạn</h2>
+        <p class="text-muted">Dựa trên chuyên ngành và lịch sử xem của bạn</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Document Card 1 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="doc-card">
+            <div class="doc-card-image">
+              <span class="badge-type bg-primary">PDF</span>
+              <span class="badge-hot">HOT</span>
+              <img
+                src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80"
+                alt="Document"
+              />
+              <div class="card-overlay">
+                <button class="btn btn-light btn-sm rounded-pill">
+                  <i class="fa-solid fa-eye me-2"></i>Xem trước
+                </button>
+              </div>
+            </div>
+            <div class="doc-card-body">
+              <h6 class="doc-title">Bộ đề thi Giải tích 1 (2025)</h6>
+              <p class="doc-author">
+                <i class="fa-solid fa-user-circle"></i> Nguyễn Văn An
+              </p>
+              <div class="doc-stats mb-3">
+                <span><i class="fa-solid fa-download"></i> 1,234</span>
+                <span
+                  ><i class="fa-solid fa-star text-warning"></i> 4.8 (89)</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="doc-price">25.000đ</span>
+                <button class="btn btn-primary btn-sm rounded-pill">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Card 2 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="doc-card">
+            <div class="doc-card-image">
+              <span class="badge-type bg-success">Sách Giấy</span>
+              <img
+                src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80"
+                alt="Document"
+              />
+              <div class="card-overlay">
+                <button class="btn btn-light btn-sm rounded-pill">
+                  <i class="fa-solid fa-images me-2"></i>Xem ảnh
+                </button>
+              </div>
+            </div>
+            <div class="doc-card-body">
+              <h6 class="doc-title">Giáo trình Kinh tế Vĩ mô</h6>
+              <p class="doc-author">
+                <i class="fa-solid fa-location-dot"></i> KTX Khu B, ĐHQG
+              </p>
+              <div class="doc-stats mb-3">
+                <span class="badge bg-success-subtle text-success"
+                  >95% Mới</span
+                >
+                <span
+                  ><i class="fa-solid fa-star text-warning"></i> 5.0 (24)</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="doc-price text-primary">Trao đổi</span>
+                <button class="btn btn-outline-primary btn-sm rounded-pill">
+                  <i class="fa-solid fa-message"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Card 3 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="doc-card">
+            <div class="doc-card-image">
+              <span class="badge-type bg-info">DOCX</span>
+              <img
+                src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=400&q=80"
+                alt="Document"
+              />
+              <div class="card-overlay">
+                <button class="btn btn-light btn-sm rounded-pill">
+                  <i class="fa-solid fa-eye me-2"></i>Xem trước
+                </button>
+              </div>
+            </div>
+            <div class="doc-card-body">
+              <h6 class="doc-title">Tóm tắt Lập trình C++ (Full)</h6>
+              <p class="doc-author">
+                <i class="fa-solid fa-user-circle"></i> Trần Thị Bình
+              </p>
+              <div class="doc-stats mb-3">
+                <span><i class="fa-solid fa-download"></i> 892</span>
+                <span
+                  ><i class="fa-solid fa-star text-warning"></i> 4.9 (156)</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="doc-price">35.000đ</span>
+                <button class="btn btn-primary btn-sm rounded-pill">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Card 4 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="doc-card">
+            <div class="doc-card-image">
+              <span class="badge-type bg-danger">PDF</span>
+              <span class="badge-hot">NEW</span>
+              <img
+                src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80"
+                alt="Document"
+              />
+              <div class="card-overlay">
+                <button class="btn btn-light btn-sm rounded-pill">
+                  <i class="fa-solid fa-eye me-2"></i>Xem trước
+                </button>
+              </div>
+            </div>
+            <div class="doc-card-body">
+              <h6 class="doc-title">Đề thi Cấu trúc DL & GT (2025)</h6>
+              <p class="doc-author">
+                <i class="fa-solid fa-user-circle"></i> Lê Minh Châu
+              </p>
+              <div class="doc-stats mb-3">
+                <span><i class="fa-solid fa-download"></i> 567</span>
+                <span
+                  ><i class="fa-solid fa-star text-warning"></i> 4.7 (43)</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="doc-price">20.000đ</span>
+                <button class="btn btn-primary btn-sm rounded-pill">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a
+          href="digital-docs.html"
+          class="btn btn-outline-primary btn-lg rounded-pill px-5"
+        >
+          Xem tất cả tài liệu <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section py-5 bg-light">
+      <div class="container">
+        <div class="section-header mb-5 text-center">
+          <h2 class="fw-bold display-6 mb-3">Danh mục phổ biến</h2>
+          <p class="text-muted">Tìm tài liệu theo chuyên ngành của bạn</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <a href="digital-docs.html?category=cntt" class="category-card">
+              <div class="category-icon bg-primary">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Công nghệ TT</h5>
+              <p class="text-muted mb-3">2,450 tài liệu</p>
+              <span class="category-arrow">→</span>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <a href="digital-docs.html?category=kinh-te" class="category-card">
+              <div class="category-icon bg-success">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Kinh tế</h5>
+              <p class="text-muted mb-3">1,890 tài liệu</p>
+              <span class="category-arrow">→</span>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <a href="digital-docs.html?category=toan-ly" class="category-card">
+              <div class="category-icon bg-warning">
+                <i class="fa-solid fa-calculator"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Toán - Lý</h5>
+              <p class="text-muted mb-3">1,650 tài liệu</p>
+              <span class="category-arrow">→</span>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <a
+              href="digital-docs.html?category=ngoai-ngu"
+              class="category-card"
+            >
+              <div class="category-icon bg-info">
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Ngoại ngữ</h5>
+              <p class="text-muted mb-3">1,420 tài liệu</p>
+              <span class="category-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works py-5">
+      <div class="container">
+        <div class="section-header mb-5 text-center">
+          <h2 class="fw-bold display-6 mb-3">Cách hoạt động</h2>
+          <p class="text-muted">Chỉ 3 bước đơn giản để bắt đầu</p>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-md-4">
+            <div class="step-card text-center">
+              <div class="step-number">01</div>
+              <div class="step-icon">
+                <i class="fa-solid fa-user-plus"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Đăng ký tài khoản</h5>
+              <p class="text-muted">Tạo tài khoản miễn phí chỉ trong 30 giây</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-card text-center">
+              <div class="step-number">02</div>
+              <div class="step-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Tìm kiếm tài liệu</h5>
+              <p class="text-muted">Sử dụng AI để tìm tài liệu phù hợp nhất</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-card text-center">
+              <div class="step-number">03</div>
+              <div class="step-icon">
+                <i class="fa-solid fa-download"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Mua & Tải về</h5>
+              <p class="text-muted">Thanh toán và tải về ngay lập tức</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section py-5 bg-light">
+      <div class="container">
+        <div class="section-header mb-5 text-center">
+          <h2 class="fw-bold display-6 mb-3">Sinh viên nói gì về chúng tôi</h2>
+          <p class="text-muted">Hơn 8,000 sinh viên đã tin tưởng sử dụng</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="stars mb-3">
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+              </div>
+              <p class="mb-4">
+                "Tìm được đề thi cũ rất nhanh, giúp mình ôn tập hiệu quả hơn
+                nhiều. Giá cả hợp lý và người bán uy tín!"
+              </p>
+              <div class="d-flex align-items-center">
+                <img
+                  src="https://i.pravatar.cc/60?img=1"
+                  alt="User"
+                  class="rounded-circle me-3"
+                  width="50"
+                />
+                <div>
+                  <h6 class="mb-0 fw-bold">Nguyễn Hoàng An</h6>
+                  <small class="text-muted">ĐHQG - CNTT K2021</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="stars mb-3">
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+              </div>
+              <p class="mb-4">
+                "Tính năng trao đổi tài liệu rất hay! Mình đã đổi được nhiều
+                giáo trình cũ mà không tốn tiền."
+              </p>
+              <div class="d-flex align-items-center">
+                <img
+                  src="https://i.pravatar.cc/60?img=5"
+                  alt="User"
+                  class="rounded-circle me-3"
+                  width="50"
+                />
+                <div>
+                  <h6 class="mb-0 fw-bold">Trần Minh Thu</h6>
+                  <small class="text-muted">UEH - Kinh tế K2020</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="stars mb-3">
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+                <i class="fa-solid fa-star text-warning"></i>
+              </div>
+              <p class="mb-4">
+                "Giao diện đẹp, dễ sử dụng. Hệ thống đánh giá giúp mình chọn
+                được người bán uy tín. Recommend!"
+              </p>
+              <div class="d-flex align-items-center">
+                <img
+                  src="https://i.pravatar.cc/60?img=8"
+                  alt="User"
+                  class="rounded-circle me-3"
+                  width="50"
+                />
+                <div>
+                  <h6 class="mb-0 fw-bold">Lê Quang Huy</h6>
+                  <small class="text-muted">HCMUT - Cơ khí K2022</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+      <div class="container">
+        <div class="cta-card text-center text-white">
+          <h2 class="display-5 fw-bold mb-3">
+            Bắt đầu chia sẻ tri thức ngay hôm nay
+          </h2>
+          <p class="lead mb-4">
+            Tham gia cộng đồng hơn 8,000 sinh viên đang sử dụng Smart-Docs
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a
+              href="register.html"
+              class="btn btn-light btn-lg rounded-pill px-5"
+            >
+              <i class="fa-solid fa-user-plus me-2"></i>Đăng ký ngay
+            </a>
+            <a
+              href="upload.html"
+              class="btn btn-outline-light btn-lg rounded-pill px-5"
+            >
+              <i class="fa-solid fa-upload me-2"></i>Đăng tài liệu
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark text-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h4 class="fw-bold mb-3">
+              <span class="logo-smart">SMART</span
+              ><span class="logo-docs">DOCS</span>
+            </h4>
+            <p class="text-muted mb-4">
+              Nền tảng trao đổi tài liệu học tập hàng đầu dành cho sinh viên
+              Việt Nam.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Sản phẩm</h6>
+            <ul class="footer-links">
+              <li><a href="digital-docs.html">Tài liệu số</a></li>
+              <li><a href="physical-books.html">Sách cũ</a></li>
+              <li><a href="exchange.html">Trao đổi</a></li>
+              <li><a href="#">Khuyến mãi</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Hỗ trợ</h6>
+            <ul class="footer-links">
+              <li><a href="#">Hướng dẫn</a></li>
+              <li><a href="#">Câu hỏi thường gặp</a></li>
+              <li><a href="#">Chính sách</a></li>
+              <li><a href="#">Liên hệ</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h6 class="fw-bold mb-3">Đăng ký nhận tin</h6>
+            <p class="text-muted small mb-3">
+              Nhận thông báo về tài liệu mới và khuyến mãi
+            </p>
+            <div class="input-group">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email của bạn"
+              />
+              <button class="btn btn-primary" type="button">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4 border-secondary" />
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0 text-muted small">
+              © 2026 SMART-DOCS. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <a href="#" class="text-muted small me-3">Điều khoản</a>
+            <a href="#" class="text-muted small me-3">Bảo mật</a>
+            <a href="#" class="text-muted small">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

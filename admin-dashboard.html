@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin | SMART-DOCS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .dashboard-sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, #1e3a8a 0%, #3b82f6 100%);
+        min-height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        color: white;
+        padding: 30px 0;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .dashboard-sidebar .brand {
+        padding: 0 30px 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 30px;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .sidebar-menu li {
+        margin-bottom: 5px;
+      }
+
+      .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 15px 30px;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .sidebar-menu a:hover,
+      .sidebar-menu a.active {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border-left: 4px solid var(--accent-color);
+      }
+
+      .sidebar-menu a i {
+        margin-right: 15px;
+        width: 20px;
+        text-align: center;
+      }
+
+      .dashboard-content {
+        margin-left: 280px;
+        padding: 30px;
+        background: #f8f9fa;
+        min-height: 100vh;
+      }
+
+      .dashboard-header {
+        background: white;
+        border-radius: 16px;
+        padding: 25px 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .stat-card.blue {
+        border-left-color: #2563eb;
+      }
+      .stat-card.green {
+        border-left-color: #10b981;
+      }
+      .stat-card.yellow {
+        border-left-color: #fbbf24;
+      }
+      .stat-card.red {
+        border-left-color: #ef4444;
+      }
+
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      .stat-icon.blue {
+        background: rgba(37, 99, 235, 0.1);
+        color: #2563eb;
+      }
+      .stat-icon.green {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+      .stat-icon.yellow {
+        background: rgba(251, 191, 36, 0.1);
+        color: #fbbf24;
+      }
+      .stat-icon.red {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        font-family: "Space Mono", monospace;
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      .stat-change {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+
+      .stat-change.up {
+        color: #10b981;
+      }
+
+      .stat-change.down {
+        color: #ef4444;
+      }
+
+      .chart-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+      }
+
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .table-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .table-responsive {
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .table thead {
+        background: #f8f9fa;
+      }
+
+      .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      @media (max-width: 991px) {
+        .dashboard-sidebar {
+          transform: translateX(-100%);
+        }
+
+        .dashboard-content {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="dashboard-sidebar">
+      <div class="brand">
+        <h3 class="fw-bold mb-0">
+          <span class="logo-smart">SMART</span
+          ><span class="logo-docs">DOCS</span>
+        </h3>
+        <p class="small mb-0 opacity-75">Admin Panel</p>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" class="active"
+            ><i class="fa-solid fa-chart-line"></i> Dashboard</a
+          >
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-users"></i> Người dùng</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-file-lines"></i> Tài liệu</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-shopping-cart"></i> Đơn hàng</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-tags"></i> Khuyến mãi</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-star"></i> Đánh giá</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-chart-pie"></i> Báo cáo</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-cog"></i> Cài đặt</a>
+        </li>
+      </ul>
+
+      <div style="position: absolute; bottom: 30px; left: 30px; right: 30px">
+        <div
+          class="d-flex align-items-center p-3 bg-white bg-opacity-10 rounded-3"
+        >
+          <img
+            src="https://i.pravatar.cc/50?img=12"
+            alt="Admin"
+            class="rounded-circle me-3"
+            width="45"
+          />
+          <div>
+            <p class="mb-0 fw-bold">Admin</p>
+            <p class="small mb-0 opacity-75">admin@smart-docs.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-content">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div>
+          <h2 class="fw-bold mb-2">Dashboard Tổng quan</h2>
+          <p class="text-muted mb-0">
+            Chào mừng trở lại, Admin! Đây là tình hình hoạt động hôm nay.
+          </p>
+        </div>
+        <div class="d-flex gap-2">
+          <select class="form-select">
+            <option>Hôm nay</option>
+            <option>Tuần này</option>
+            <option>Tháng này</option>
+            <option>Năm nay</option>
+          </select>
+          <button class="btn btn-primary">
+            <i class="fa-solid fa-download me-2"></i>Xuất báo cáo
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card blue">
+            <div class="stat-icon blue">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="stat-value">12,547</div>
+            <div class="stat-label">Tổng tài liệu</div>
+            <div class="stat-change up">
+              <i class="fa-solid fa-arrow-up"></i> +12.5% so với tháng trước
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card green">
+            <div class="stat-icon green">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-value">8,342</div>
+            <div class="stat-label">Người dùng</div>
+            <div class="stat-change up">
+              <i class="fa-solid fa-arrow-up"></i> +8.2% so với tháng trước
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card yellow">
+            <div class="stat-icon yellow">
+              <i class="fa-solid fa-shopping-cart"></i>
+            </div>
+            <div class="stat-value">3,654</div>
+            <div class="stat-label">Đơn hàng</div>
+            <div class="stat-change up">
+              <i class="fa-solid fa-arrow-up"></i> +15.3% so với tháng trước
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card red">
+            <div class="stat-icon red">
+              <i class="fa-solid fa-dollar-sign"></i>
+            </div>
+            <div class="stat-value">285M</div>
+            <div class="stat-label">Doanh thu (VNĐ)</div>
+            <div class="stat-change up">
+              <i class="fa-solid fa-arrow-up"></i> +23.1% so với tháng trước
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h5 class="fw-bold mb-1">Doanh thu theo tháng</h5>
+                <p class="text-muted small mb-0">
+                  Biểu đồ doanh thu 6 tháng gần nhất
+                </p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-primary active">
+                  Tháng
+                </button>
+                <button class="btn btn-sm btn-outline-primary">Quý</button>
+                <button class="btn btn-sm btn-outline-primary">Năm</button>
+              </div>
+            </div>
+            <canvas id="revenueChart" height="80"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h5 class="fw-bold mb-1">Danh mục phổ biến</h5>
+              <p class="text-muted small mb-0">Phân bổ theo chuyên ngành</p>
+            </div>
+            <canvas id="categoryChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tables Row -->
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="table-card">
+            <h5 class="fw-bold mb-4">Tài liệu bán chạy</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Tên tài liệu</th>
+                    <th>Danh mục</th>
+                    <th>Lượt bán</th>
+                    <th>Doanh thu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=100&q=80"
+                          class="rounded me-3"
+                          width="50"
+                          height="60"
+                          style="object-fit: cover"
+                        />
+                        <div>
+                          <strong>Giải tích 1</strong>
+                          <br /><small class="text-muted">PDF</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="badge bg-primary-subtle text-primary"
+                        >CNTT</span
+                      >
+                    </td>
+                    <td><strong>1,234</strong></td>
+                    <td><strong>30.8M đ</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=100&q=80"
+                          class="rounded me-3"
+                          width="50"
+                          height="60"
+                          style="object-fit: cover"
+                        />
+                        <div>
+                          <strong>Lập trình C++</strong>
+                          <br /><small class="text-muted">DOCX</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="badge bg-success-subtle text-success"
+                        >CNTT</span
+                      >
+                    </td>
+                    <td><strong>892</strong></td>
+                    <td><strong>31.2M đ</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=100&q=80"
+                          class="rounded me-3"
+                          width="50"
+                          height="60"
+                          style="object-fit: cover"
+                        />
+                        <div>
+                          <strong>Kinh tế vi mô</strong>
+                          <br /><small class="text-muted">PDF</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="badge bg-warning-subtle text-warning"
+                        >Kinh tế</span
+                      >
+                    </td>
+                    <td><strong>723</strong></td>
+                    <td><strong>21.7M đ</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="table-card">
+            <h5 class="fw-bold mb-4">Người bán uy tín nhất</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Người bán</th>
+                    <th>Số tài liệu</th>
+                    <th>Đánh giá</th>
+                    <th>Doanh thu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="https://i.pravatar.cc/40?img=1"
+                          alt="User"
+                          class="user-avatar me-3"
+                        />
+                        <strong>Nguyễn Văn An</strong>
+                      </div>
+                    </td>
+                    <td><strong>45</strong></td>
+                    <td>
+                      <i class="fa-solid fa-star text-warning"></i>
+                      <strong>4.9</strong>
+                    </td>
+                    <td><strong>68.5M đ</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="https://i.pravatar.cc/40?img=5"
+                          alt="User"
+                          class="user-avatar me-3"
+                        />
+                        <strong>Trần Thị Bình</strong>
+                      </div>
+                    </td>
+                    <td><strong>38</strong></td>
+                    <td>
+                      <i class="fa-solid fa-star text-warning"></i>
+                      <strong>4.8</strong>
+                    </td>
+                    <td><strong>52.3M đ</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="https://i.pravatar.cc/40?img=8"
+                          alt="User"
+                          class="user-avatar me-3"
+                        />
+                        <strong>Lê Minh Châu</strong>
+                      </div>
+                    </td>
+                    <td><strong>32</strong></td>
+                    <td>
+                      <i class="fa-solid fa-star text-warning"></i>
+                      <strong>4.7</strong>
+                    </td>
+                    <td><strong>45.2M đ</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Revenue Chart
+      const revenueCtx = document
+        .getElementById("revenueChart")
+        .getContext("2d");
+      new Chart(revenueCtx, {
+        type: "line",
+        data: {
+          labels: [
+            "Tháng 8",
+            "Tháng 9",
+            "Tháng 10",
+            "Tháng 11",
+            "Tháng 12",
+            "Tháng 1",
+          ],
+          datasets: [
+            {
+              label: "Doanh thu (triệu VNĐ)",
+              data: [185, 210, 245, 220, 265, 285],
+              borderColor: "#2563eb",
+              backgroundColor: "rgba(37, 99, 235, 0.1)",
+              tension: 0.4,
+              fill: true,
+              pointRadius: 6,
+              pointHoverRadius: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: false,
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function (value) {
+                  return value + "M";
+                },
+              },
+            },
+          },
+        },
+      });
+
+      // Category Chart
+      const categoryCtx = document
+        .getElementById("categoryChart")
+        .getContext("2d");
+      new Chart(categoryCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["CNTT", "Kinh tế", "Toán-Lý", "Ngoại ngữ", "Y-Dược", "Khác"],
+          datasets: [
+            {
+              data: [35, 25, 15, 12, 8, 5],
+              backgroundColor: [
+                "#2563eb",
+                "#10b981",
+                "#fbbf24",
+                "#3b82f6",
+                "#ef4444",
+                "#6b7280",
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              position: "bottom",
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

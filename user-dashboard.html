@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | SMART-DOCS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .dashboard-container {
+        min-height: 100vh;
+        background: #f8f9fa;
+        padding-top: 30px;
+      }
+
+      .sidebar-menu {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 100px;
+      }
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        color: var(--dark-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .menu-item:hover,
+      .menu-item.active {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        color: white;
+      }
+
+      .menu-item i {
+        width: 24px;
+        margin-right: 15px;
+        font-size: 1.1rem;
+      }
+
+      .user-profile-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+      }
+
+      .user-avatar-large {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        object-fit: cover;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .stat-card.blue {
+        border-left-color: #2563eb;
+      }
+      .stat-card.green {
+        border-left-color: #10b981;
+      }
+      .stat-card.yellow {
+        border-left-color: #fbbf24;
+      }
+      .stat-card.purple {
+        border-left-color: #8b5cf6;
+      }
+
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      .stat-icon.blue {
+        background: rgba(37, 99, 235, 0.1);
+        color: #2563eb;
+      }
+      .stat-icon.green {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+      .stat-icon.yellow {
+        background: rgba(251, 191, 36, 0.1);
+        color: #fbbf24;
+      }
+      .stat-icon.purple {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+      }
+
+      .content-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+      }
+
+      .order-item {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .order-item:hover {
+        border-color: var(--primary-color);
+        background: rgba(37, 99, 235, 0.02);
+      }
+
+      .order-thumbnail {
+        width: 80px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 20px;
+      }
+
+      .order-status {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .status-completed {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+
+      .status-processing {
+        background: rgba(251, 191, 36, 0.1);
+        color: #fbbf24;
+      }
+
+      .status-cancelled {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      .document-card {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .document-card:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .earnings-summary {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .earnings-amount {
+        font-size: 3rem;
+        font-weight: 700;
+        font-family: "Space Mono", monospace;
+      }
+
+      .transaction-item {
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .transaction-item:last-child {
+        border-bottom: none;
+      }
+
+      @media (max-width: 991px) {
+        .sidebar-menu {
+          position: relative;
+          top: 0;
+          margin-bottom: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <span class="logo-smart">SMART</span
+          ><span class="logo-docs">DOCS</span>
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="digital-docs.html">Tài liệu số</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="physical-books.html"
+                >Sách cũ (O2O)</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="exchange.html">Trao đổi</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item position-relative">
+              <a class="nav-link px-3" href="cart.html">
+                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                <span class="cart-badge">0</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <img
+                  src="https://i.pravatar.cc/40?img=1"
+                  alt="User"
+                  class="rounded-circle"
+                  width="35"
+                />
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" href="user-dashboard.html"
+                    >Dashboard</a
+                  >
+                </li>
+                <li><a class="dropdown-item" href="#">Cài đặt</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="index.html">Đăng xuất</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Sidebar -->
+          <div class="col-lg-3">
+            <div class="user-profile-card">
+              <div class="text-center mb-3">
+                <img
+                  src="https://i.pravatar.cc/80?img=1"
+                  alt="User"
+                  class="user-avatar-large mb-3"
+                />
+                <h5 class="fw-bold mb-1">Nguyễn Văn An</h5>
+                <p class="mb-0 opacity-75">nguyenvanan@email.com</p>
+              </div>
+              <div class="d-flex justify-content-around text-center mt-4">
+                <div>
+                  <h4 class="fw-bold mb-0">45</h4>
+                  <small class="opacity-75">Tài liệu</small>
+                </div>
+                <div>
+                  <h4 class="fw-bold mb-0">4.9</h4>
+                  <small class="opacity-75">Đánh giá</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-menu">
+              <a
+                href="#overview"
+                class="menu-item active"
+                onclick="showTab('overview')"
+              >
+                <i class="fa-solid fa-house"></i>
+                <span>Tổng quan</span>
+              </a>
+              <a href="#orders" class="menu-item" onclick="showTab('orders')">
+                <i class="fa-solid fa-shopping-bag"></i>
+                <span>Đơn hàng</span>
+              </a>
+              <a
+                href="#documents"
+                class="menu-item"
+                onclick="showTab('documents')"
+              >
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Tài liệu của tôi</span>
+              </a>
+              <a
+                href="#earnings"
+                class="menu-item"
+                onclick="showTab('earnings')"
+              >
+                <i class="fa-solid fa-dollar-sign"></i>
+                <span>Thu nhập</span>
+              </a>
+              <a
+                href="#favorites"
+                class="menu-item"
+                onclick="showTab('favorites')"
+              >
+                <i class="fa-solid fa-heart"></i>
+                <span>Yêu thích</span>
+              </a>
+              <a
+                href="#exchanges"
+                class="menu-item"
+                onclick="showTab('exchanges')"
+              >
+                <i class="fa-solid fa-repeat"></i>
+                <span>Trao đổi</span>
+              </a>
+              <a
+                href="#settings"
+                class="menu-item"
+                onclick="showTab('settings')"
+              >
+                <i class="fa-solid fa-gear"></i>
+                <span>Cài đặt</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="col-lg-9">
+            <!-- Overview Tab -->
+            <div class="tab-content" id="overview-tab">
+              <h3 class="fw-bold mb-4">Tổng quan</h3>
+
+              <!-- Stats Cards -->
+              <div class="row g-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                  <div class="stat-card blue">
+                    <div class="stat-icon blue">
+                      <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">45</h4>
+                    <p class="text-muted small mb-0">Tài liệu đã đăng</p>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                  <div class="stat-card green">
+                    <div class="stat-icon green">
+                      <i class="fa-solid fa-download"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">1,234</h4>
+                    <p class="text-muted small mb-0">Lượt tải</p>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                  <div class="stat-card yellow">
+                    <div class="stat-icon yellow">
+                      <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">5.2M</h4>
+                    <p class="text-muted small mb-0">Thu nhập (VNĐ)</p>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                  <div class="stat-card purple">
+                    <div class="stat-icon purple">
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">4.9</h4>
+                    <p class="text-muted small mb-0">Đánh giá TB</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Activity -->
+              <div class="content-card">
+                <h5 class="fw-bold mb-4">Hoạt động gần đây</h5>
+                <div class="timeline">
+                  <div class="timeline-item mb-4">
+                    <div class="d-flex">
+                      <div
+                        class="timeline-icon bg-success-subtle text-success rounded-circle p-2 me-3"
+                      >
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1">
+                          Đơn hàng #1234 đã hoàn thành
+                        </h6>
+                        <p class="text-muted small mb-1">
+                          Bộ đề thi Giải tích 1 - 25.000đ
+                        </p>
+                        <small class="text-muted">2 giờ trước</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="timeline-item mb-4">
+                    <div class="d-flex">
+                      <div
+                        class="timeline-icon bg-primary-subtle text-primary rounded-circle p-2 me-3"
+                      >
+                        <i class="fa-solid fa-upload"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1">Đã đăng tài liệu mới</h6>
+                        <p class="text-muted small mb-1">
+                          Lập trình C++ - Bài tập có lời giải
+                        </p>
+                        <small class="text-muted">1 ngày trước</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="timeline-item mb-4">
+                    <div class="d-flex">
+                      <div
+                        class="timeline-icon bg-warning-subtle text-warning rounded-circle p-2 me-3"
+                      >
+                        <i class="fa-solid fa-star"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1">Nhận đánh giá 5 sao</h6>
+                        <p class="text-muted small mb-1">Từ Nguyễn Minh Tuấn</p>
+                        <small class="text-muted">2 ngày trước</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-content" id="orders-tab" style="display: none">
+              <h3 class="fw-bold mb-4">Đơn hàng của tôi</h3>
+
+              <div class="content-card">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-4"
+                >
+                  <div class="btn-group" role="group">
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary active"
+                    >
+                      Tất cả
+                    </button>
+                    <button type="button" class="btn btn-outline-primary">
+                      Đang xử lý
+                    </button>
+                    <button type="button" class="btn btn-outline-primary">
+                      Hoàn thành
+                    </button>
+                    <button type="button" class="btn btn-outline-primary">
+                      Đã hủy
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    style="max-width: 300px"
+                    placeholder="Tìm đơn hàng..."
+                  />
+                </div>
+
+                <div class="order-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=150&q=80"
+                    alt="Order"
+                    class="order-thumbnail"
+                  />
+                  <div class="flex-grow-1">
+                    <div
+                      class="d-flex justify-content-between align-items-start mb-2"
+                    >
+                      <div>
+                        <h6 class="fw-bold mb-1">
+                          Bộ đề thi Giải tích 1 (2025)
+                        </h6>
+                        <p class="text-muted small mb-1">
+                          Đơn hàng #1234 • 03/02/2026
+                        </p>
+                      </div>
+                      <span class="order-status status-completed"
+                        >Hoàn thành</span
+                      >
+                    </div>
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <span
+                        class="fw-bold"
+                        style="font-family: &quot;Space Mono&quot;, monospace"
+                        >25.000đ</span
+                      >
+                      <div>
+                        <button
+                          class="btn btn-outline-primary btn-sm rounded-pill me-2"
+                        >
+                          <i class="fa-solid fa-download me-1"></i>Tải lại
+                        </button>
+                        <button
+                          class="btn btn-outline-secondary btn-sm rounded-pill"
+                        >
+                          Xem chi tiết
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="order-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=150&q=80"
+                    alt="Order"
+                    class="order-thumbnail"
+                  />
+                  <div class="flex-grow-1">
+                    <div
+                      class="d-flex justify-content-between align-items-start mb-2"
+                    >
+                      <div>
+                        <h6 class="fw-bold mb-1">Lập trình C++ - Bài tập</h6>
+                        <p class="text-muted small mb-1">
+                          Đơn hàng #1235 • 02/02/2026
+                        </p>
+                      </div>
+                      <span class="order-status status-processing"
+                        >Đang xử lý</span
+                      >
+                    </div>
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <span
+                        class="fw-bold"
+                        style="font-family: &quot;Space Mono&quot;, monospace"
+                        >35.000đ</span
+                      >
+                      <div>
+                        <button
+                          class="btn btn-outline-secondary btn-sm rounded-pill"
+                        >
+                          Xem chi tiết
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- My Documents Tab -->
+            <div class="tab-content" id="documents-tab" style="display: none">
+              <div
+                class="d-flex justify-content-between align-items-center mb-4"
+              >
+                <h3 class="fw-bold mb-0">Tài liệu của tôi</h3>
+                <a href="upload.html" class="btn btn-primary rounded-pill">
+                  <i class="fa-solid fa-plus me-2"></i>Đăng tài liệu mới
+                </a>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <div class="document-card">
+                    <div class="position-relative mb-3">
+                      <img
+                        src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80"
+                        alt="Doc"
+                        class="w-100 rounded"
+                        style="height: 200px; object-fit: cover"
+                      />
+                      <span
+                        class="badge bg-success position-absolute top-0 start-0 m-2"
+                        >Đang bán</span
+                      >
+                    </div>
+                    <h6 class="fw-bold mb-2">Bộ đề thi Giải tích 1</h6>
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-3"
+                    >
+                      <span class="text-danger fw-bold">25.000đ</span>
+                      <span class="text-muted small">
+                        <i class="fa-solid fa-download me-1"></i>1,234
+                      </span>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <button
+                        class="btn btn-outline-primary btn-sm flex-grow-1"
+                      >
+                        Chỉnh sửa
+                      </button>
+                      <button class="btn btn-outline-danger btn-sm flex-grow-1">
+                        Xóa
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Earnings Tab -->
+            <div class="tab-content" id="earnings-tab" style="display: none">
+              <h3 class="fw-bold mb-4">Thu nhập</h3>
+
+              <div class="earnings-summary">
+                <div class="row align-items-center">
+                  <div class="col-md-8">
+                    <h5 class="mb-2 opacity-75">Tổng thu nhập</h5>
+                    <div class="earnings-amount">5.200.000đ</div>
+                    <p class="mb-0 mt-2">
+                      <i class="fa-solid fa-arrow-up me-2"></i>
+                      <strong>+23%</strong> so với tháng trước
+                    </p>
+                  </div>
+                  <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <button class="btn btn-light btn-lg rounded-pill">
+                      <i class="fa-solid fa-wallet me-2"></i>Rút tiền
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="content-card">
+                <h5 class="fw-bold mb-4">Lịch sử giao dịch</h5>
+                <div class="transaction-item">
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div>
+                      <h6 class="fw-bold mb-1">Bán tài liệu: Giải tích 1</h6>
+                      <p class="text-muted small mb-0">03/02/2026 - 14:30</p>
+                    </div>
+                    <span class="text-success fw-bold">+25.000đ</span>
+                  </div>
+                </div>
+                <div class="transaction-item">
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div>
+                      <h6 class="fw-bold mb-1">
+                        Bán tài liệu: C++ Programming
+                      </h6>
+                      <p class="text-muted small mb-0">02/02/2026 - 10:15</p>
+                    </div>
+                    <span class="text-success fw-bold">+35.000đ</span>
+                  </div>
+                </div>
+                <div class="transaction-item">
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div>
+                      <h6 class="fw-bold mb-1">Rút tiền về tài khoản</h6>
+                      <p class="text-muted small mb-0">01/02/2026 - 09:00</p>
+                    </div>
+                    <span class="text-danger fw-bold">-500.000đ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark text-white mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4">
+            <h4 class="fw-bold mb-3">
+              <span class="logo-smart">SMART</span
+              ><span class="logo-docs">DOCS</span>
+            </h4>
+            <p class="text-muted">
+              Nền tảng trao đổi tài liệu học tập hàng đầu
+            </p>
+          </div>
+          <div class="col-lg-8 text-end">
+            <p class="mb-0 text-muted">
+              © 2026 SMART-DOCS. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+      function showTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.style.display = "none";
+        });
+
+        // Remove active class from all menu items
+        document.querySelectorAll(".menu-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        // Show selected tab
+        document.getElementById(tabName + "-tab").style.display = "block";
+
+        // Add active class to clicked menu item
+        event.target.closest(".menu-item").classList.add("active");
+
+        // Prevent default link behavior
+        event.preventDefault();
+      }
+    </script>
+  </body>
+</html>
